@@ -2,6 +2,16 @@
    ARIEL FUNNEL SETTINGS: replace the 3 YOUR_ placeholders before going live
    ========================================================================== */
 
+// Which video is live: 'SHORT_1MIN' (the 1-minute LinkedIn video) or 'FULL_3MIN' (the full VSL).
+// To switch videos, change this and VIDEO_EMBED_URL. Nothing else needs editing.
+const VSL_MODE = 'SHORT_1MIN';
+
+// The text under the play button for each mode.
+const VIDEO_LABEL = {
+  SHORT_1MIN: 'Watch: Meet Ariel in 1 Minute',
+  FULL_3MIN: 'Watch: 3-Min Live Demo',
+};
+
 // Your YouTube (unlisted), Vimeo, or Loom video. A normal share link or an embed link both work.
 const VIDEO_EMBED_URL = 'https://www.youtube.com/embed/YOUR_VIDEO_ID';
 
@@ -38,9 +48,13 @@ const SUPPORT_PHONE = '(702) 707-4919';
 
   /* ---------- Video ---------- */
 
+  if (!VIDEO_LABEL[VSL_MODE]) console.error("[Ariel] VSL_MODE must be 'SHORT_1MIN' or 'FULL_3MIN'. Found:", VSL_MODE);
+  const videoLabel = VIDEO_LABEL[VSL_MODE] || 'Watch: Meet Ariel';
+  byId('playLabel').textContent = videoLabel;
+
   // Turns share links into embed links and asks the player to start right away.
   function toEmbedUrl(raw) {
-    const url = new URL(raw);
+    const url = new URL(raw.trim());
     const host = url.hostname.replace(/^(www|m)\./, '');
     const parts = url.pathname.split('/').filter(Boolean);
     let embed = url;
@@ -64,16 +78,22 @@ const SUPPORT_PHONE = '(702) 707-4919';
   }
 
   byId('playButton').addEventListener('click', () => {
-    if (isPlaceholder(VIDEO_EMBED_URL)) {
+    let embedUrl = '';
+    try {
+      if (!isPlaceholder(VIDEO_EMBED_URL)) embedUrl = toEmbedUrl(VIDEO_EMBED_URL);
+    } catch (error) {
+      // Not a web address, such as a pasted <iframe> snippet. Handled with the placeholder case below.
+    }
+    if (!embedUrl) {
       const note = byId('playerNote');
       note.textContent = 'The demo video is on its way. Book a pilot call to hear Ariel live.';
       note.hidden = false;
-      console.warn('[Ariel] VIDEO_EMBED_URL is not set in app.js.');
+      console.warn('[Ariel] VIDEO_EMBED_URL in app.js is not a video link yet.');
       return;
     }
     const iframe = document.createElement('iframe');
-    iframe.src = toEmbedUrl(VIDEO_EMBED_URL);
-    iframe.title = 'Ariel 3-minute live demo';
+    iframe.src = embedUrl;
+    iframe.title = videoLabel;
     iframe.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
     iframe.allowFullscreen = true;
     iframe.referrerPolicy = 'strict-origin-when-cross-origin'; // YouTube refuses to play without a referrer.
