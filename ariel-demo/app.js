@@ -160,12 +160,12 @@ const SUPPORT_PHONE = '(702) 707-4919';
   }
 
   const validators = {
-    practiceType: (value) => (value ? '' : 'Choose your practice type to continue.'),
+    practiceType: (value) => (value ? '' : 'Choose your business type to continue.'),
     callVolume: (value) => (value ? '' : 'Choose your monthly call volume to continue.'),
     bottleneck: (value) => (value ? '' : 'Choose your biggest bottleneck.'),
     name: (value) => (value.length >= 2 ? '' : 'Enter your full name.'),
-    practiceName: (value) => (value ? '' : 'Enter your practice name.'),
-    email: (value) => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value) ? '' : 'Enter a valid email, such as name@practice.com.'),
+    practiceName: (value) => (value ? '' : 'Enter your business name.'),
+    email: (value) => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value) ? '' : 'Enter a valid email, such as name@business.com.'),
     phone: (value) => (toE164(value) ? '' : 'Enter a valid mobile number with area code.'),
   };
 
