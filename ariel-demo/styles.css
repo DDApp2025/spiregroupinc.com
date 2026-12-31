@@ -7,6 +7,7 @@
   --cream: #EDE9E0;
   --steel: #1C2333;
   --accent: #B8470B;
+  --accent2: #2A4A6B;
   --muted: #3D3A34;
   --rule: rgb(10 10 15 / .14);
   --line: #7A766D;
@@ -42,7 +43,7 @@ button { cursor: pointer; }
 
 /* Header */
 .stage {
-  background: linear-gradient(rgb(245 243 238 / .8), rgb(245 243 238 / .9)), var(--paper) url("../spire-hero-bg.webp") center top / cover;
+  background: linear-gradient(rgb(245 243 238 / .62), rgb(245 243 238 / .78)), var(--paper) url("../spire-hero-bg.webp") center top / cover;
   border-bottom: 1px solid var(--rule);
 }
 .site-header {
@@ -56,7 +57,8 @@ button { cursor: pointer; }
 .wordmark img { display: block; width: auto; height: 28px; }
 .wordmark-spire, .wordmark strong { color: var(--accent); font-weight: 500; }
 .wordmark-bar { color: var(--line); }
-@media (max-width: 479px) { .wordmark { gap: 6px; font-size: .6875rem; letter-spacing: .05em; } .wordmark img { height: 24px; } }
+.wordmark-tagline { display: block; margin-top: -1px; color: var(--accent); font-size: .5625rem; letter-spacing: .5px; }
+@media (max-width: 479px) { .wordmark { gap: 6px; font-size: .6875rem; letter-spacing: .05em; } .wordmark img { height: 24px; } .wordmark-tagline { display: none; } }
 .support-phone {
   color: var(--muted); font-size: .8125rem; line-height: 1.35;
   text-align: right; text-decoration: none;
@@ -78,7 +80,9 @@ button { cursor: pointer; }
   font-weight: 300; line-height: 1.14; letter-spacing: -.01em; text-wrap: balance;
 }
 .hero h1 em { color: var(--accent); font-style: italic; }
-@media (max-width: 479px) { .eyebrow { letter-spacing: .07em; } }
+.hero h1 em.blue, .exit h1 em { color: var(--accent2); font-style: italic; }
+.eyebrow::before { content: ""; display: inline-block; width: 2rem; height: 1px; margin-right: .8rem; background: var(--accent); vertical-align: middle; }
+@media (max-width: 479px) { .eyebrow { letter-spacing: .04em; font-size: .6875rem; } .eyebrow::before { width: 1rem; margin-right: .4rem; } }
 .subhead { margin-top: 12px; max-width: 760px; color: var(--muted); text-wrap: pretty; }
 
 /* Video. On short desktop screens it narrows so the button stays above the fold. */
@@ -121,11 +125,11 @@ button { cursor: pointer; }
 /* Buttons */
 .cta {
   min-height: 52px; padding: 14px 26px; border: 0; border-radius: 0;
-  background: var(--accent); color: var(--white);
-  font-size: .9375rem; font-weight: 500; line-height: 1.25; letter-spacing: .08em; text-transform: uppercase;
+  background: var(--ink); color: var(--white);
+  font-size: .875rem; font-weight: 500; line-height: 1.25; letter-spacing: .11em; text-transform: uppercase;
   transition: background .15s;
 }
-.cta:hover { background: var(--ink); }
+.cta:hover { background: var(--accent); }
 .cta:disabled { background: var(--muted); cursor: progress; }
 .hero .cta { margin-top: 18px; }
 .microcopy { margin-top: 10px; color: var(--muted); font-size: .875rem; text-wrap: balance; }
@@ -172,7 +176,7 @@ button { cursor: pointer; }
   padding: 12px 20px max(12px, env(safe-area-inset-bottom)); border-top: 1px solid var(--rule);
 }
 .modal-foot .cta { flex: 1; }
-.back { min-height: 52px; padding: 14px 22px; border: 1px solid var(--ink); border-radius: 0; background: none; font-size: .9375rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+.back { min-height: 52px; padding: 14px 22px; border: 1px solid var(--ink); border-radius: 0; background: none; font-size: .875rem; font-weight: 500; letter-spacing: .11em; text-transform: uppercase; }
 .back:hover { background: var(--cream); }
 
 @media (min-width: 640px) {
