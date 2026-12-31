@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ARIEL FUNNEL SETTINGS: replace the 2 YOUR_ placeholders before going live
+   ARIEL FUNNEL SETTINGS: replace the YOUR_ placeholder before going live
    ========================================================================== */
 
 // Which video is live: 'SHORT_1MIN' (the 55-second cut) or 'FULL_3MIN' (the full VSL).
@@ -16,7 +16,7 @@ const VIDEO_LABEL = {
 const VIDEO_EMBED_URL = 'https://www.youtube.com/embed/BXSg3E0tn_0';
 
 // Your Cal.com or Calendly event link. The lead's name and email are added automatically.
-const CALENDAR_URL = 'https://cal.com/YOUR_HANDLE/ariel-pilot-call';
+const CALENDAR_URL = 'https://cal.com/info-spiregroupinc.com/15min';
 
 // Where each lead is sent as JSON (Zapier, Make, n8n, your CRM, or your own API).
 const WEBHOOK_URL = 'https://YOUR_WEBHOOK_ENDPOINT';
