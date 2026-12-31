@@ -1,8 +1,8 @@
 /* ==========================================================================
-   ARIEL FUNNEL SETTINGS: replace the 3 YOUR_ placeholders before going live
+   ARIEL FUNNEL SETTINGS: replace the 2 YOUR_ placeholders before going live
    ========================================================================== */
 
-// Which video is live: 'SHORT_1MIN' (the 1-minute LinkedIn video) or 'FULL_3MIN' (the full VSL).
+// Which video is live: 'SHORT_1MIN' (the 55-second cut) or 'FULL_3MIN' (the full VSL).
 // To switch videos, change this and VIDEO_EMBED_URL. Nothing else needs editing.
 const VSL_MODE = 'SHORT_1MIN';
 
@@ -13,7 +13,7 @@ const VIDEO_LABEL = {
 };
 
 // Your YouTube (unlisted), Vimeo, or Loom video. A normal share link or an embed link both work.
-const VIDEO_EMBED_URL = 'https://www.youtube.com/embed/YOUR_VIDEO_ID';
+const VIDEO_EMBED_URL = 'https://www.youtube.com/embed/BXSg3E0tn_0';
 
 // Your Cal.com or Calendly event link. The lead's name and email are added automatically.
 const CALENDAR_URL = 'https://cal.com/YOUR_HANDLE/ariel-pilot-call';
