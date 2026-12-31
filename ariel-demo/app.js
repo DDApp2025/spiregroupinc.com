@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ARIEL FUNNEL SETTINGS: replace the YOUR_ placeholder before going live
+   ARIEL FUNNEL SETTINGS
    ========================================================================== */
 
 // Which video is live: 'SHORT_1MIN' (the 55-second cut) or 'FULL_3MIN' (the full VSL).
@@ -18,8 +18,8 @@ const VIDEO_EMBED_URL = 'https://www.youtube.com/embed/BXSg3E0tn_0';
 // Your Cal.com or Calendly event link. The lead's name and email are added automatically.
 const CALENDAR_URL = 'https://cal.com/info-spiregroupinc.com/15min';
 
-// Where each lead is sent as JSON (Zapier, Make, n8n, your CRM, or your own API).
-const WEBHOOK_URL = 'https://YOUR_WEBHOOK_ENDPOINT';
+// Where each lead is sent as JSON: the "Ariel leads" form in Formspree. Zapier, Make, n8n, or your own API also work.
+const WEBHOOK_URL = 'https://formspree.io/f/meakdpnn';
 
 // The phone number shown in the page header.
 const SUPPORT_PHONE = '(702) 707-4919';
