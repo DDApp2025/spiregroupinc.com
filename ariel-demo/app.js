@@ -234,7 +234,7 @@ const SUPPORT_PHONE = '(702) 707-4919';
     const request = { method: 'POST', body: JSON.stringify(lead), keepalive: true };
     let response;
     try {
-      response = await fetch(WEBHOOK_URL, { ...request, headers: { 'Content-Type': 'application/json' } });
+      response = await fetch(WEBHOOK_URL, { ...request, headers: { 'Content-Type': 'application/json', Accept: 'application/json' } });
     } catch (error) {
       // Some webhook tools reject the browser's CORS check for JSON. Resend the same body as plain text.
       await fetch(WEBHOOK_URL, { ...request, mode: 'no-cors' });
