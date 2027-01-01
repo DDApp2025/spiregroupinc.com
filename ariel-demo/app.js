@@ -4,7 +4,7 @@
 
 // Which video is live: 'SHORT_1MIN' (the 55-second cut) or 'FULL_3MIN' (the full VSL).
 // To switch videos, change this and VIDEO_EMBED_URL. Nothing else needs editing.
-const VSL_MODE = 'SHORT_1MIN';
+const VSL_MODE = 'FULL_3MIN';
 
 // The text under the play button for each mode.
 const VIDEO_LABEL = {
@@ -13,7 +13,7 @@ const VIDEO_LABEL = {
 };
 
 // Your YouTube (unlisted), Vimeo, or Loom video. A normal share link or an embed link both work.
-const VIDEO_EMBED_URL = 'https://www.youtube.com/embed/BXSg3E0tn_0';
+const VIDEO_EMBED_URL = 'https://www.youtube.com/embed/uGvhqy4CdG4';
 
 // Your Cal.com or Calendly event link. The lead's name and email are added automatically.
 const CALENDAR_URL = 'https://cal.com/info-spiregroupinc.com/15min';
